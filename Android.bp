@@ -1,0 +1,49 @@
+soong_namespace {
+}
+
+android_app {
+    name: "FpGestureController",
+
+    srcs: [
+        "app/src/main/java/**/*.kt",
+    ],
+    resource_dirs: [
+        "app/src/main/res",
+    ],
+    manifest: "app/src/main/AndroidManifest.xml",
+
+    platform_apis: true,
+    certificate: "platform",
+    system_ext_specific: true,
+
+    static_libs: [
+        "androidx.core_core-ktx",
+        "androidx.lifecycle_lifecycle-runtime-ktx",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "androidx.lifecycle_lifecycle-viewmodel-ktx",
+        "androidx.activity_activity-compose",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.datastore_datastore-preferences",
+        "kotlinx_serialization_core",
+        "kotlinx_serialization_json",
+    ],
+
+    kotlin_plugins: [
+        "kotlin-serialize-compiler-plugin",
+    ],
+
+    kotlincflags: [
+        "-Xjvm-default=all",
+    ],
+
+    optimize: {
+        enabled: true,
+        proguard_flags_files: ["app/proguard-rules.pro"],
+        shrink_resources: true,
+    },
+}

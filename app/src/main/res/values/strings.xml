@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FP Gesture Controller</string>
+    <string name="app_name">Fingerprint Gestures</string>
+    <string name="settings_entry_title">Fingerprint Gestures</string>
+    <string name="settings_entry_summary">Customize rear fingerprint tap and hold actions</string>
     <string name="accessibility_service_label">Fingerprint Gesture Controller</string>
     <string name="accessibility_service_description">Listens for remapped fingerprint sensor touch events (uinput-fpc) to run customizable tap and hold gestures across unlocked, lock screen, and per-app contexts.</string>
     <string name="keep_alive_channel_name">Gesture Listener Keep-Alive</string>

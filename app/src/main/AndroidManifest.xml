@@ -19,14 +19,24 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.FpGestureController">
 
+        <!-- Exposed only inside Settings -> System (no app drawer launcher icon) -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:label="@string/settings_entry_title"
             android:launchMode="singleTop">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
+                <action android:name="com.android.settings.action.EXTRA_SETTINGS" />
             </intent-filter>
+            <meta-data
+                android:name="com.android.settings.icon"
+                android:resource="@drawable/ic_fingerprint_tile" />
+            <meta-data
+                android:name="com.android.settings.category"
+                android:value="com.android.settings.category.ia.system" />
+            <meta-data
+                android:name="com.android.settings.summary"
+                android:resource="@string/settings_entry_summary" />
         </activity>
 
         <service

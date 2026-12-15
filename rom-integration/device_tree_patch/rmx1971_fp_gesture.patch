@@ -12,6 +12,13 @@ index 1111111..2222222 100644
  
  # Lights
  PRODUCT_PACKAGES += \
+@@ -446,3 +447,6 @@ PRODUCT_PACKAGES += \
+ # Basic Call Recorder
+ $(call inherit-product, vendor/bcr/bcr.mk)
+ 
++# Fingerprint Gesture Controller
++$(call inherit-product-if-exists, packages/apps/FpGestureController/fpgesture.mk)
++
 diff --git a/fingerprint/BiometricsFingerprint.cpp b/fingerprint/BiometricsFingerprint.cpp
 index 3333333..4444444 100644
 --- a/fingerprint/BiometricsFingerprint.cpp
