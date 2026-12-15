@@ -1,0 +1,5 @@
+# Keylayout for Realme 5 Pro (RMX1971) FPC1511 uinput-fpc virtual input device.
+# Maps vendor HAL navigation scancode 212 (KEY_CAMERA) to F13 so touches do not
+# trigger the camera shutter and can be cleanly intercepted by AccessibilityService.
+key 212   F13
+key 172   HOME

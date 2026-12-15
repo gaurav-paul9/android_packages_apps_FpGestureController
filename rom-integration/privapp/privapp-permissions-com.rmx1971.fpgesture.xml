@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="com.rmx1971.fpgesture">
+        <permission name="android.permission.QUERY_ALL_PACKAGES" />
+        <permission name="android.permission.ACCESS_NOTIFICATION_POLICY" />
+    </privapp-permissions>
+</permissions>

@@ -1,0 +1,43 @@
+diff --git a/device.mk b/device.mk
+index 1111111..2222222 100644
+--- a/device.mk
++++ b/device.mk
+@@ -176,7 +176,8 @@ PRODUCT_PACKAGES += \
+ 
+ # Input
+ PRODUCT_COPY_FILES += \
+-    $(LOCAL_PATH)/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl
++    $(LOCAL_PATH)/keylayout/gpio-keys.kl:system/usr/keylayout/gpio-keys.kl \
++    $(LOCAL_PATH)/keylayout/uinput-fpc.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/uinput-fpc.kl
+ 
+ # Lights
+ PRODUCT_PACKAGES += \
+diff --git a/fingerprint/BiometricsFingerprint.cpp b/fingerprint/BiometricsFingerprint.cpp
+index 3333333..4444444 100644
+--- a/fingerprint/BiometricsFingerprint.cpp
++++ b/fingerprint/BiometricsFingerprint.cpp
+@@ -111,7 +111,14 @@ private:
+ Return<uint64_t> BiometricsFingerprint::setNotify(
+         const sp<IBiometricsFingerprintClientCallback>& clientCallback) {
+     mOplusClientCallback = new OplusClientCallback(clientCallback);
+-    return mOplusBiometricsFingerprint->setNotify(mOplusClientCallback);
++    uint64_t deviceId = mOplusBiometricsFingerprint->setNotify(mOplusClientCallback);
++    if (deviceId != 0) {
++        // Enable Oplus FPC keymode/navigation loop (emits scancode 212 on uinput-fpc
++        // when idle; vendor HAL automatically pauses during authentication).
++        hidl_vec<int8_t> cmdData(1);
++        cmdData[0] = 1;
++        mOplusBiometricsFingerprint->sendFingerprintCmd(1001, cmdData);
++    }
++    return deviceId;
+ }
+ 
+ Return<RequestStatus> BiometricsFingerprint::OplusToAOSPRequestStatus(vendor::oplus::hardware::biometrics::fingerprint::V2_1::RequestStatus req) {
+diff --git a/keylayout/uinput-fpc.kl b/keylayout/uinput-fpc.kl
+new file mode 100644
+index 0000000..5555555
+--- /dev/null
++++ b/keylayout/uinput-fpc.kl
+@@ -0,0 +1,2 @@
++key 212   F13
++key 172   HOME
